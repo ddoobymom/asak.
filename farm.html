@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>정병수 농가 — 아삭</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    .farm-hero {
+      background: var(--g); border-bottom: var(--border);
+      padding: 24px 16px 20px; text-align: center; position: relative;
+    }
+    .farm-hero .back-btn {
+      position: absolute; top: 14px; left: 16px;
+      color: #fff; font-size: 14px; font-weight: 700;
+      text-decoration: none; display: flex; align-items: center; gap: 4px;
+    }
+    .farm-hero-avatar {
+      width: 80px; height: 80px; border-radius: 20px;
+      background: #fff; border: var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 44px; margin-bottom: 12px; position: relative;
+    }
+    .farm-hero-cert {
+      position: absolute; bottom: -4px; right: -4px;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--g); border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: #fff; font-weight: 800;
+    }
+    .farm-hero-name { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .farm-hero-meta { font-size: 13px; color: rgba(255,255,255,0.9); margin-bottom: 16px; }
+    .farm-hero-follow {
+      display: inline-block; background: var(--yellow);
+      color: var(--ink); border: var(--border); border-radius: 99px;
+      font-size: 14px; font-weight: 800; padding: 8px 28px;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .farm-hero-follow.following { background: #fff; color: var(--g-dark); }
+
+    .stats-bar {
+      background: #fff; border-bottom: var(--border);
+      display: flex;
+    }
+    .stat-item {
+      flex: 1; text-align: center; padding: 14px 0;
+      border-right: 1px solid var(--g-pale);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); }
+    .stat-lbl { font-size: 11px; color: var(--ink3); font-weight: 700; margin-top: 2px; }
+
+    .tab-row { background: #fff; display: flex; border-bottom: var(--border); }
+    .tab-item { flex: 1; text-align: center; padding: 13px 0; font-size: 14px; font-weight: 700; color: var(--ink3); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .tab-item.active { color: var(--g-dark); border-bottom-color: var(--g); }
+
+    .farm-prod-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 12px; padding: 16px;
+    }
+    .fp-card {
+      background: #fff; border-radius: var(--r); overflow: hidden;
+      border: var(--border); cursor: pointer; transition: transform 0.15s;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .fp-card:hover { transform: translateY(-3px); }
+    .fp-img {
+      aspect-ratio: 4/3; background: var(--g-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; border-bottom: var(--border); position: relative;
+    }
+    .fp-info { padding: 10px 12px; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 히어로 헤더 -->
+  <div class="farm-hero">
+    <a href="index.html" class="back-btn"><i class="ti ti-arrow-left"></i> 뒤로</a>
+    <div class="farm-hero-avatar">
+      🧑‍🌾
+      <div class="farm-hero-cert">✓</div>
+    </div>
+    <div class="farm-hero-name">정병수 농가</div>
+    <div class="farm-hero-meta">경북 상주 · 샤인머스캣 전문 · 운영 7년</div>
+    <button class="farm-hero-follow following" id="followBtn" onclick="toggleFollow()">팔로잉 ✓</button>
+  </div>
+
+  <!-- 통계 바 -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-val">234</div>
+      <div class="stat-lbl">리뷰</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">4.9</div>
+      <div class="stat-lbl">평점</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">1.2k</div>
+      <div class="stat-lbl">팔로워</div>
+    </div>
+  </div>
+
+  <div class="page-content" style="padding-bottom:80px;">
+
+    <!-- 농가 메모 -->
+    <div style="padding:12px 16px 0;">
+      <div class="ai-card" style="margin:0;background:var(--g-light);border-left:3px solid var(--g);">
+        <div class="ai-header">
+          <span class="ai-label">🌿 농가 메모</span>
+          <span class="ai-basis">2024.09.22 업데이트</span>
+        </div>
+        <p class="ai-text">"올해 일조량이 좋아 예년보다 단 맛이 강합니다. 9월 말까지 출하 예정이에요. 직접 재배한 과일을 정성껏 포장해서 보내드릴게요."</p>
+      </div>
+    </div>
+
+    <!-- 탭 -->
+    <div class="tab-row" style="margin-top:12px;">
+      <div class="tab-item active" onclick="switchTab(this,'products')">상품 목록</div>
+      <div class="tab-item" onclick="switchTab(this,'reviews')">리뷰</div>
+      <div class="tab-item" onclick="switchTab(this,'story')">농가 스토리</div>
+    </div>
+
+    <!-- 상품 목록 탭 -->
+    <div id="tab-products">
+      <div class="farm-prod-grid">
+        <a href="product.html" class="fp-card fade-up">
+          <div class="fp-img">🍇<div style="position:absolute;top:8px;left:8px"><span class="pill pill-green" style="font-size:9px"><i class="ti ti-leaf" style="font-size:9px"></i> 아삭 인증</span></div></div>
+          <div class="fp-info">
+            <div class="product-farm">2024 샤인머스캣</div>
+            <div class="product-name">샤인머스캣 2kg</div>
+            <div class="brix-tag"><span class="brix-val">17.2</span><span class="brix-unit">Brix</span></div>
+            <div class="product-price-row">
+              <span class="product-price">38,000원</span>
+              <button class="cart-btn" onclick="event.preventDefault()">🛒</button>
+            </div>
+          </div>
+        </a>
+        <a href="product.html" class="fp-card fade-up">
+          <div class="fp-img">🍇<div style="position:absolute;top:8px;left:8px"><span class="pill pill-green" style="font-size:9px"><i class="ti ti-leaf" style="font-size:9px"></i> 아삭 인증</span></div></div>
+          <div class="fp-info">
+            <div class="product-farm">2024 샤인머스캣</div>
+            <div class="product-name">샤인머스캣 3kg</div>
+            <div class="brix-tag"><span class="brix-val">17.5</span><span class="brix-unit">Brix</span></div>
+            <div class="product-price-row">
+              <span class="product-price">54,000원</span>
+              <button class="cart-btn" onclick="event.preventDefault()">🛒</button>
+            </div>
+          </div>
+        </a>
+        <a href="product.html" class="fp-card fade-up">
+          <div class="fp-img" style="background:#fff3e0">🍇<div style="position:absolute;top:8px;left:8px"><span class="pill pill-yellow" style="font-size:9px">선물세트</span></div></div>
+          <div class="fp-info">
+            <div class="product-farm">선물용 패키지</div>
+            <div class="product-name">샤인머스캣 선물세트 4kg</div>
+            <div class="brix-tag"><span class="brix-val">17.0</span><span class="brix-unit">Brix</span></div>
+            <div class="product-price-row">
+              <span class="product-price">68,000원</span>
+              <button class="cart-btn" onclick="event.preventDefault()">🛒</button>
+            </div>
+          </div>
+        </a>
+        <a href="product.html" class="fp-card fade-up">
+          <div class="fp-img">🍇</div>
+          <div class="fp-info">
+            <div class="product-farm">소량 패키지</div>
+            <div class="product-name">샤인머스캣 1kg</div>
+            <div class="brix-tag"><span class="brix-val">16.8</span><span class="brix-unit">Brix</span></div>
+            <div class="product-price-row">
+              <span class="product-price">20,000원</span>
+              <button class="cart-btn" onclick="event.preventDefault()">🛒</button>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 리뷰 탭 -->
+    <div id="tab-reviews" style="display:none;padding:12px 16px;display:none;flex-direction:column;gap:10px;">
+      <div class="review-card fade-up">
+        <div class="reviewer-row">
+          <div class="reviewer-avatar">민</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="reviewer-name">김민지</span>
+              <span class="reviewer-level">테이스터 Lv.3</span>
+            </div>
+          </div>
+          <span class="pill pill-green-outline" style="margin-left:auto">구매인증 ✓</span>
+        </div>
+        <div class="quality-bars">
+          <div class="qbar-row"><span class="qbar-label">당도</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+          <div class="qbar-row"><span class="qbar-label">과즙</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+        </div>
+        <p class="review-text">진짜 달아요! 18.2브릭스 직접 쟀어요. 마켓에서 사던 거랑 완전 달라요 👍</p>
+      </div>
+      <div class="review-card fade-up">
+        <div class="reviewer-row">
+          <div class="reviewer-avatar" style="background:var(--pink-light);color:#c0006e">서</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="reviewer-name">이서연</span>
+              <span class="reviewer-level">테이스터 Lv.2</span>
+            </div>
+          </div>
+          <span class="pill pill-green-outline" style="margin-left:auto">구매인증 ✓</span>
+        </div>
+        <div class="quality-bars">
+          <div class="qbar-row"><span class="qbar-label">당도</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+          <div class="qbar-row"><span class="qbar-label">과즙</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+        </div>
+        <p class="review-text">아이들이 너무 좋아해요. 무농약이라 안심하고 줄 수 있어요!</p>
+      </div>
+    </div>
+
+    <!-- 스토리 탭 -->
+    <div id="tab-story" style="display:none;padding:16px;">
+      <div style="background:#fff;border:var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;">
+        <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px;">🌱 재배 철학</div>
+        <p style="font-size:14px;color:var(--ink2);line-height:1.7">경북 상주에서 7년간 샤인머스캣만 재배해왔어요. 화학 비료를 최소화하고 유기물 퇴비를 주로 사용합니다. 당도가 충분히 오를 때까지 수확을 기다리는 게 저희 농가의 원칙이에요.</p>
+      </div>
+      <div style="background:#fff;border:var(--border);border-radius:var(--r);padding:16px;">
+        <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px;">📅 2024 수확 일정</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.8">
+          9월 초 — 1차 수확 완료<br>
+          9월 중순 — 2차 수확 (지금 출하 중)<br>
+          9월 말 — 마지막 수확 예정<br>
+          <span style="color:var(--orange);font-weight:700">※ 올해 수확 종료 후 내년 6월 재개</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 바텀 네비 -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="ti ti-home"></i><span>홈</span></a>
+    <a href="#" class="nav-item" onclick="showToast('탐색 준비 중이에요'); return false;"><i class="ti ti-search"></i><span>탐색</span></a>
+    <a href="review.html" class="nav-item"><i class="ti ti-pencil"></i><span>리뷰</span></a>
+    <a href="farm.html" class="nav-item active"><i class="ti ti-building-store"></i><span>농가</span><div class="nav-dot"></div></a>
+    <a href="#" class="nav-item" href="mypage.html"><i class="ti ti-user"></i><span>마이</span></a>
+  </nav>
+</div>
+<script src="app.js"></script>
+<script>
+function switchTab(el, id) {
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['products','reviews','story'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    el.style.display = t === id ? (t === 'reviews' ? 'flex' : '') : 'none';
+    if (t === id && t === 'reviews') el.style.flexDirection = 'column';
+  });
+}
+function toggleFollow() {
+  const btn = document.getElementById('followBtn');
+  const following = btn.classList.toggle('following');
+  btn.textContent = following ? '팔로잉 ✓' : '+ 팔로우';
+  showToast(following ? '정병수 농가를 팔로우했어요 🌿' : '팔로우를 취소했어요');
+}
+</script>
+</body>
+</html>

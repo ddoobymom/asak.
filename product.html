@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>2024 샤인머스캣 2kg — 아삭</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    .product-hero {
+      width: 100%; aspect-ratio: 4/3; max-height: 260px;
+      background: var(--g-light); display: flex; align-items: center;
+      justify-content: center; font-size: 80px; position: relative;
+      border-bottom: var(--border); overflow: hidden;
+    }
+    .product-hero .badge-wrap { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
+    .product-hero .img-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; }
+    .img-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink3); border: 1px solid var(--ink); }
+    .img-dot.active { background: var(--g); }
+
+    .product-main-info { background: #fff; padding: 16px; border-bottom: var(--border); }
+    .product-main-name { font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .product-main-farm { font-size: 13px; color: var(--ink3); font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 4px; }
+    .product-main-brix-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .product-main-stars { font-size: 14px; color: var(--orange); }
+    .product-main-review-cnt { font-size: 12px; color: var(--ink3); font-weight: 700; }
+    .product-main-price { font-size: 26px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .product-main-unit { font-size: 13px; color: var(--ink3); font-weight: 600; }
+
+    .tab-row { background: #fff; display: flex; border-bottom: var(--border); }
+    .tab-item { flex: 1; text-align: center; padding: 13px 0; font-size: 14px; font-weight: 700; color: var(--ink3); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .tab-item.active { color: var(--g-dark); border-bottom-color: var(--g); }
+
+    .detail-section { background: #fff; padding: 16px; margin-bottom: 8px; }
+    .detail-section h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
+    .detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--g-pale); }
+    .detail-key { font-size: 13px; color: var(--ink3); font-weight: 700; }
+    .detail-val { font-size: 13px; color: var(--ink); font-weight: 700; }
+
+    .bottom-cta {
+      position: sticky; bottom: 0; background: #fff;
+      border-top: var(--border); padding: 12px 16px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      display: flex; gap: 10px; z-index: 100;
+    }
+    .btn-outline-green {
+      height: 50px; padding: 0 20px;
+      background: #fff; color: var(--g-dark);
+      border: var(--border); border-radius: 99px;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      font-family: inherit; white-space: nowrap; transition: all 0.2s;
+    }
+    .btn-outline-green:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 탑바 -->
+  <div class="topbar white" style="position:sticky;top:0;z-index:100;">
+    <a href="index.html" class="topbar-back"><i class="ti ti-arrow-left"></i> 뒤로</a>
+    <span class="topbar-title">상품 상세</span>
+    <div class="topbar-icons">
+      <a href="#" class="icon-btn" onclick="showToast('장바구니에 담겼어요 🛒'); return false;"><i class="ti ti-shopping-cart"></i></a>
+    </div>
+  </div>
+
+  <div class="page-content" style="padding-bottom:80px;">
+
+    <!-- 상품 이미지 -->
+    <div class="product-hero">
+      🍇
+      <div class="badge-wrap">
+        <span class="pill pill-green"><i class="ti ti-leaf" style="font-size:10px"></i> 아삭 인증</span>
+        <span class="pill pill-yellow">9월 3주차 수확분</span>
+      </div>
+      <div class="img-dots">
+        <div class="img-dot active"></div>
+        <div class="img-dot"></div>
+        <div class="img-dot"></div>
+      </div>
+    </div>
+
+    <!-- 상품 기본 정보 -->
+    <div class="product-main-info">
+      <div class="product-main-name">2024 샤인머스캣 2kg</div>
+      <div class="product-main-farm">
+        <span class="pill pill-green" style="font-size:9px">✓</span>
+        정병수 농가 · 경북 상주
+      </div>
+      <div class="product-main-brix-row">
+        <div class="brix-tag"><span class="brix-val">17.2</span><span class="brix-unit">Brix</span></div>
+        <span class="product-main-stars">★★★★★</span>
+        <span class="product-main-review-cnt">4.9 · 리뷰 42개</span>
+      </div>
+      <div class="product-main-price">38,000<span style="font-size:16px">원</span></div>
+      <div class="product-main-unit">2kg · 무료배송 · 오늘 출고</div>
+    </div>
+
+    <!-- AI 요약 카드 -->
+    <div class="ai-card" style="margin:12px 16px;">
+      <div class="ai-header">
+        <span class="ai-label"><i class="ti ti-sparkles"></i> AI 리뷰 요약</span>
+        <span class="ai-basis">리뷰 42개 기반</span>
+      </div>
+      <p class="ai-text">평균 당도 <strong>17.2 Brix</strong>, 과즙 4점/5점. 껍질 얇고 씨 없음. <strong>9월 중순 이후 출하분</strong>이 더 달다는 리뷰 다수. 가족 선물용으로 만족도 높음.</p>
+      <span class="ai-filter">최근 2주 출하분만 보기 <i class="ti ti-arrow-right" style="font-size:12px"></i></span>
+    </div>
+
+    <!-- 농가 카드 -->
+    <div style="padding:0 16px 12px;">
+      <a href="farm.html" class="farm-card">
+        <div class="farm-avatar-wrap">
+          <div class="farm-avatar">🧑‍🌾</div>
+          <div class="farm-cert">✓</div>
+        </div>
+        <div class="farm-info">
+          <div style="display:flex;align-items:center;margin-bottom:3px">
+            <span class="farm-name">정병수 농가</span>
+            <span class="farm-tag">경북 상주</span>
+          </div>
+          <div class="farm-stats">운영 <strong>7년</strong> &nbsp;·&nbsp; 리뷰 <strong>234개</strong> &nbsp;·&nbsp; 평점 <strong>4.9</strong></div>
+          <div class="farm-memo">"올해 일조량이 좋아 예년보다 단 맛이 강합니다."</div>
+        </div>
+        <button class="follow-btn following" onclick="event.preventDefault()">팔로잉</button>
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 탭 -->
+    <div class="tab-row">
+      <div class="tab-item active" onclick="switchTab(this, 'reviews')">리뷰 (42)</div>
+      <div class="tab-item" onclick="switchTab(this, 'detail')">상세정보</div>
+      <div class="tab-item" onclick="switchTab(this, 'delivery')">배송/반품</div>
+    </div>
+
+    <!-- 리뷰 탭 -->
+    <div id="tab-reviews" style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <div>
+          <span style="font-size:32px;font-weight:800;color:var(--ink)">4.9</span>
+          <span style="font-size:14px;color:var(--orange);margin-left:6px">★★★★★</span>
+        </div>
+        <a href="review.html" style="text-decoration:none;">
+          <span class="pill pill-green" style="font-size:12px;padding:6px 14px;">리뷰 작성하기</span>
+        </a>
+      </div>
+
+      <div class="review-card">
+        <div class="reviewer-row">
+          <div class="reviewer-avatar">민</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="reviewer-name">김민지</span>
+              <span class="reviewer-level">테이스터 Lv.3</span>
+            </div>
+            <span style="font-size:10px;color:var(--ink3)">9월 22일 · 9월 3주차 수확분</span>
+          </div>
+          <span class="pill pill-green-outline" style="margin-left:auto;font-size:10px">구매인증 ✓</span>
+        </div>
+        <div class="quality-bars">
+          <div class="qbar-row"><span class="qbar-label">당도</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+          <div class="qbar-row"><span class="qbar-label">과즙</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+          <div class="qbar-row"><span class="qbar-label">식감</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+        </div>
+        <p class="review-text">진짜 달아요! 직접 당도계로 재봤더니 18.2브릭스. 껍질도 얇고 씨도 없었어요. 마켓에서 사던 거랑 완전 달라요.</p>
+        <div class="review-footer">
+          <span class="review-date">유용해요 12</span>
+          <span class="pill pill-orange">+1000P</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="reviewer-row">
+          <div class="reviewer-avatar" style="background:var(--pink-light);color:#c0006e">서</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="reviewer-name">이서연</span>
+              <span class="reviewer-level">테이스터 Lv.2</span>
+            </div>
+            <span style="font-size:10px;color:var(--ink3)">9월 20일 · 9월 3주차 수확분</span>
+          </div>
+          <span class="pill pill-green-outline" style="margin-left:auto;font-size:10px">구매인증 ✓</span>
+        </div>
+        <div class="quality-bars">
+          <div class="qbar-row"><span class="qbar-label">당도</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+          <div class="qbar-row"><span class="qbar-label">과즙</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+          <div class="qbar-row"><span class="qbar-label">식감</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+        </div>
+        <p class="review-text">아이들이 너무 좋아해요. 농약 걱정 없이 먹일 수 있어서 더 좋고요. 다음 수확분도 꼭 사려고 팔로우 해뒀어요.</p>
+        <div class="review-footer">
+          <span class="review-date">유용해요 8</span>
+          <span class="pill pill-orange">+500P</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 상세정보 탭 -->
+    <div id="tab-detail" style="display:none;padding:12px 16px;">
+      <div class="detail-section" style="border-radius:var(--r);border:var(--border);">
+        <h3>상품 정보</h3>
+        <div class="detail-row"><span class="detail-key">품종</span><span class="detail-val">샤인머스캣</span></div>
+        <div class="detail-row"><span class="detail-key">산지</span><span class="detail-val">경북 상주</span></div>
+        <div class="detail-row"><span class="detail-key">수확일</span><span class="detail-val">2024년 9월 18일</span></div>
+        <div class="detail-row"><span class="detail-key">평균 당도</span><span class="detail-val">17.2 Brix</span></div>
+        <div class="detail-row"><span class="detail-key">용량</span><span class="detail-val">2kg (1~1.5송이)</span></div>
+        <div class="detail-row" style="border:none"><span class="detail-key">재배 방식</span><span class="detail-val">저농약 인증</span></div>
+      </div>
+    </div>
+
+    <!-- 배송 탭 -->
+    <div id="tab-delivery" style="display:none;padding:12px 16px;">
+      <div class="detail-section" style="border-radius:var(--r);border:var(--border);">
+        <h3>배송 안내</h3>
+        <div class="detail-row"><span class="detail-key">배송비</span><span class="detail-val">무료</span></div>
+        <div class="detail-row"><span class="detail-key">출고일</span><span class="detail-val">주문 다음날 출고</span></div>
+        <div class="detail-row"><span class="detail-key">배송 기간</span><span class="detail-val">1~2일 소요</span></div>
+        <div class="detail-row" style="border:none"><span class="detail-key">반품/교환</span><span class="detail-val">수령 후 24시간 내</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 하단 CTA -->
+  <div class="bottom-cta">
+    <button class="btn-outline-green" onclick="showToast('정병수 농가를 팔로우했어요 🌿')">팔로우</button>
+    <button class="btn-primary" onclick="showToast('주문이 완료됐어요! 농가에서 직접 챙겨 보내드려요 🌿')">바로 구매하기</button>
+  </div>
+
+</div>
+<script src="app.js"></script>
+<script>
+function switchTab(el, id) {
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['reviews','detail','delivery'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === id ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

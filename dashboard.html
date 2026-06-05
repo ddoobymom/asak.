@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>파트너 센터 — 아삭</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    .dash-topbar {
+      background: var(--g); padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: var(--border);
+    }
+    .dash-logo { font-family:'Gaegu',cursive; font-size:18px; font-weight:700; color:#fff; }
+    .dash-user { font-size:13px; color:rgba(255,255,255,.9); font-weight:700; }
+
+    .summary-cards {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 10px; padding: 14px 16px;
+    }
+    .sum-card {
+      background: #fff; border: var(--border); border-radius: var(--r);
+      padding: 14px 10px; text-align: center;
+    }
+    .sum-val { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .sum-val.green  { color: var(--g); }
+    .sum-val.orange { color: var(--orange); }
+    .sum-val.ink    { color: var(--ink); }
+    .sum-label { font-size: 11px; color: var(--ink3); font-weight: 700; }
+
+    .dash-section { padding: 0 16px 16px; }
+    .dash-section-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; padding-top: 4px; }
+
+    .order-card {
+      background: #fff; border: var(--border); border-radius: var(--r);
+      padding: 12px 14px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .order-id { font-size: 13px; font-weight: 800; color: var(--ink); }
+    .order-meta { font-size: 11px; color: var(--ink3); font-weight: 700; margin-top: 2px; }
+    .status-btn {
+      padding: 5px 12px; border-radius: 99px; font-size: 11px;
+      font-weight: 800; cursor: pointer; font-family: inherit;
+      border: var(--border); transition: all .2s;
+    }
+    .status-btn.pending { background: var(--yellow); color: var(--ink); }
+    .status-btn.shipped { background: var(--g-light); color: var(--g-deep); }
+
+    .review-monitor-card {
+      background: #fff; border: var(--border); border-radius: var(--r);
+      padding: 12px 14px; margin-bottom: 8px;
+    }
+    .rm-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .rm-name { font-size: 13px; font-weight: 800; color: var(--ink); }
+    .rm-stars { font-size: 13px; color: var(--orange); }
+    .rm-text { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+    .settle-card {
+      background: var(--ink); border-radius: var(--r);
+      border: var(--border); padding: 18px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 16px 16px;
+    }
+    .settle-label { font-size: 12px; color: rgba(255,255,255,.7); margin-bottom: 4px; }
+    .settle-amount { font-size: 22px; font-weight: 800; color: var(--yellow); }
+    .settle-link { font-size: 12px; font-weight: 800; color: var(--g); cursor: pointer; }
+
+    .add-product-btn {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; background: var(--g); color: #fff; border: var(--border);
+      border-radius: var(--r); padding: 14px; font-size: 14px; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: transform .15s;
+      margin: 0 16px 16px;
+    }
+    .add-product-btn:active { transform: scale(.97); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="dash-topbar">
+    <span class="dash-logo">🍉 아삭 파트너 센터</span>
+    <span class="dash-user">정병수 님</span>
+  </div>
+
+  <div class="page-content" style="padding-bottom:16px;">
+
+    <!-- 오늘 현황 -->
+    <div style="padding:14px 16px 0;font-family:'Gaegu',cursive;font-size:18px;font-weight:700;color:var(--ink);">오늘의 현황 📊</div>
+    <div class="summary-cards">
+      <div class="sum-card fade-up">
+        <div class="sum-val green" id="newOrders">12</div>
+        <div class="sum-label">신규 주문</div>
+      </div>
+      <div class="sum-card fade-up">
+        <div class="sum-val orange" id="pendingShip">3</div>
+        <div class="sum-label">미발송</div>
+      </div>
+      <div class="sum-card fade-up">
+        <div class="sum-val ink">47</div>
+        <div class="sum-label">누적 리뷰</div>
+      </div>
+    </div>
+
+    <!-- 주문 처리 -->
+    <div class="dash-section">
+      <div class="dash-section-title">주문 처리 📦</div>
+      <div id="orderList">
+        <div class="order-card fade-up">
+          <div>
+            <div class="order-id">#2401 · 김민지</div>
+            <div class="order-meta">샤인머스캣 2kg · 38,000원</div>
+          </div>
+          <button class="status-btn pending" onclick="shipOrder(this, '#2401')">발송 처리</button>
+        </div>
+        <div class="order-card fade-up">
+          <div>
+            <div class="order-id">#2400 · 이서연</div>
+            <div class="order-meta">샤인머스캣 2kg · 38,000원</div>
+          </div>
+          <button class="status-btn pending" onclick="shipOrder(this, '#2400')">발송 처리</button>
+        </div>
+        <div class="order-card fade-up">
+          <div>
+            <div class="order-id">#2399 · 박준혁</div>
+            <div class="order-meta">샤인머스캣 3kg · 54,000원</div>
+          </div>
+          <button class="status-btn shipped">발송 완료</button>
+        </div>
+        <div class="order-card fade-up">
+          <div>
+            <div class="order-id">#2398 · 최은정</div>
+            <div class="order-meta">선물세트 4kg · 68,000원</div>
+          </div>
+          <button class="status-btn shipped">발송 완료</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 상품 등록 CTA -->
+    <button class="add-product-btn" onclick="showToast('상품 등록 기능은 앱에서 사용 가능해요 🌿')">
+      <i class="ti ti-plus" style="font-size:18px;"></i>
+      새 상품 등록하기
+    </button>
+
+    <div class="divider"></div>
+
+    <!-- 리뷰 모니터링 -->
+    <div class="dash-section" style="padding-top:14px;">
+      <div class="dash-section-title">최근 리뷰 모니터링 ✍️</div>
+      <div class="review-monitor-card fade-up">
+        <div class="rm-header">
+          <span class="rm-name">김민지</span>
+          <span class="rm-stars">★★★★★</span>
+          <span class="pill pill-green-outline" style="margin-left:auto;font-size:10px;">구매인증 ✓</span>
+        </div>
+        <div class="quality-bars" style="margin-bottom:8px;">
+          <div class="qbar-row"><span class="qbar-label">당도</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+          <div class="qbar-row"><span class="qbar-label">과즙</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+        </div>
+        <div class="rm-text">진짜 달아요! 직접 당도계로 재봤더니 18.2브릭스. 마켓에서 사던 거랑 완전 달라요 👍</div>
+      </div>
+      <div class="review-monitor-card fade-up">
+        <div class="rm-header">
+          <span class="rm-name">이서연</span>
+          <span class="rm-stars">★★★★<span style="color:#ddd">★</span></span>
+          <span class="pill pill-green-outline" style="margin-left:auto;font-size:10px;">구매인증 ✓</span>
+        </div>
+        <div class="rm-text">아이가 너무 좋아해요. 다음에도 주문할게요!</div>
+      </div>
+    </div>
+
+    <!-- 정산 카드 -->
+    <div class="settle-card fade-up">
+      <div>
+        <div class="settle-label">이번 달 정산 예정액</div>
+        <div class="settle-amount">1,240,000원</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;">9월 30일 정산 예정</div>
+      </div>
+      <div class="settle-link" onclick="showToast('정산 상세 내역이에요 💳')">정산 상세 →</div>
+    </div>
+
+    <!-- 빠른 설정 -->
+    <div class="dash-section">
+      <div class="dash-section-title">빠른 설정 ⚙️</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button onclick="showToast('재고 관리 화면이에요 📦')" style="background:#fff;border:var(--border);border-radius:var(--r);padding:14px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;">
+          <span style="font-size:20px;">📦</span> 재고 관리
+        </button>
+        <button onclick="showToast('가격 수정 화면이에요 💵')" style="background:#fff;border:var(--border);border-radius:var(--r);padding:14px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;">
+          <span style="font-size:20px;">💵</span> 가격 수정
+        </button>
+        <button onclick="showToast('농가 메모를 수정해요 📝')" style="background:#fff;border:var(--border);border-radius:var(--r);padding:14px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;">
+          <span style="font-size:20px;">📝</span> 메모 수정
+        </button>
+        <button onclick="showToast('매출 통계를 확인해요 📊')" style="background:#fff;border:var(--border);border-radius:var(--r);padding:14px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;">
+          <span style="font-size:20px;">📊</span> 매출 통계
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="ti ti-home"></i><span>홈</span></a>
+    <a href="explore.html" class="nav-item"><i class="ti ti-search"></i><span>탐색</span></a>
+    <a href="review.html" class="nav-item"><i class="ti ti-pencil"></i><span>리뷰</span></a>
+    <a href="farm.html" class="nav-item active"><i class="ti ti-building-store"></i><span>농가</span><div class="nav-dot"></div></a>
+    <a href="mypage.html" class="nav-item"><i class="ti ti-user"></i><span>마이</span></a>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+<script>
+function shipOrder(btn, orderId) {
+  btn.textContent = '발송 완료';
+  btn.classList.remove('pending');
+  btn.classList.add('shipped');
+  btn.onclick = null;
+  const pending = document.getElementById('pendingShip');
+  pending.textContent = Math.max(0, parseInt(pending.textContent) - 1);
+  showToast(`${orderId} 발송 처리됐어요 📦`);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>장바구니 — 아삭</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    .cart-item {
+      background:#fff; border-bottom:1px solid var(--g-pale);
+      padding:14px 16px; display:flex; gap:12px; align-items:center;
+    }
+    .cart-img {
+      width:64px; height:64px; border-radius:10px;
+      background:var(--g-light); border:var(--border);
+      display:flex; align-items:center; justify-content:center; font-size:30px;
+      flex-shrink:0;
+    }
+    .cart-info { flex:1; min-width:0; }
+    .cart-name { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:3px; }
+    .cart-farm { font-size:11px; color:var(--ink3); font-weight:700; margin-bottom:6px; }
+    .cart-price { font-size:15px; font-weight:800; color:var(--ink); }
+    .qty-row { display:flex; align-items:center; gap:8px; margin-top:6px; }
+    .qty-btn {
+      width:26px; height:26px; border-radius:6px; border:var(--border);
+      background:#fff; font-size:16px; font-weight:800; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:all .15s; font-family:inherit;
+    }
+    .qty-btn:active { transform:scale(.9); }
+    .qty-num { font-size:14px; font-weight:800; color:var(--ink); min-width:20px; text-align:center; }
+    .delete-btn { padding:0; background:none; border:none; cursor:pointer; color:var(--ink3); font-size:18px; }
+
+    .order-summary {
+      background:#fff; margin:8px 16px; border:var(--border);
+      border-radius:var(--r); padding:16px;
+    }
+    .summary-row { display:flex; justify-content:space-between; padding:6px 0; }
+    .summary-key { font-size:14px; color:var(--ink3); font-weight:700; }
+    .summary-val { font-size:14px; font-weight:800; color:var(--ink); }
+    .summary-total { border-top:var(--border); margin-top:8px; padding-top:12px; }
+    .summary-total .summary-key { font-size:15px; color:var(--ink); }
+    .summary-total .summary-val { font-size:18px; color:var(--g-dark); }
+
+    .empty-cart {
+      display:flex; flex-direction:column; align-items:center;
+      justify-content:center; padding:80px 20px; gap:14px;
+    }
+    .empty-cart .emoji { font-size:56px; }
+    .empty-cart h3 { font-size:17px; font-weight:800; color:var(--ink); }
+    .empty-cart p { font-size:13px; color:var(--ink3); font-weight:600; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar white">
+    <a href="index.html" class="topbar-back"><i class="ti ti-arrow-left"></i> 뒤로</a>
+    <span class="topbar-title">장바구니</span>
+    <button onclick="clearCart()" style="margin-left:auto;background:none;border:none;font-size:12px;font-weight:800;color:var(--ink3);cursor:pointer;font-family:inherit;">전체 삭제</button>
+  </div>
+
+  <div class="page-content" id="cartContent" style="padding-bottom:100px;"></div>
+
+  <div style="position:sticky;bottom:0;background:#fff;border-top:var(--border);padding:12px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom));">
+    <button class="btn-primary" id="checkoutBtn" onclick="checkout()">주문하기</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// 장바구니 데이터 (localStorage 기반)
+const CART_KEY = 'asak_cart';
+
+function getCart() {
+  try { return JSON.parse(localStorage.getItem(CART_KEY)) || getDefaultCart(); }
+  catch { return getDefaultCart(); }
+}
+
+function getDefaultCart() {
+  return [
+    { id:1, emoji:'🍇', name:'2024 샤인머스캣 2kg', farm:'정병수 농가', price:38000, qty:1 },
+    { id:5, emoji:'🍑', name:'천도복숭아 특품 3kg', farm:'김철수 농가', price:29000, qty:2 },
+  ];
+}
+
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function updateQty(id, delta) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart(cart);
+  renderCart();
+}
+
+function removeItem(id) {
+  const cart = getCart().filter(i => i.id !== id);
+  saveCart(cart);
+  renderCart();
+}
+
+function clearCart() {
+  if (confirm('장바구니를 비울까요?')) { saveCart([]); renderCart(); }
+}
+
+function checkout() {
+  const cart = getCart();
+  if (!cart.length) { showToast('장바구니가 비어있어요 🛒'); return; }
+  showToast('주문이 완료됐어요! 농가에서 직접 챙겨 보내드려요 🌿');
+  saveCart([]);
+  setTimeout(() => renderCart(), 800);
+}
+
+function renderCart() {
+  const cart = getCart();
+  const container = document.getElementById('cartContent');
+  const btn = document.getElementById('checkoutBtn');
+
+  if (!cart.length) {
+    container.innerHTML = `
+      <div class="empty-cart">
+        <span class="emoji">🛒</span>
+        <h3>장바구니가 비어있어요</h3>
+        <p>마음에 드는 과일을 담아보세요!</p>
+        <a href="index.html" class="btn-primary" style="display:inline-block;text-align:center;text-decoration:none;padding:12px 32px;width:auto;border-radius:99px;font-weight:800;font-size:14px;margin-top:8px;">쇼핑 계속하기</a>
+      </div>`;
+    btn.textContent = '주문하기';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    return;
+  }
+
+  btn.disabled = false;
+  btn.style.opacity = '1';
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const delivery = total >= 30000 ? 0 : 3000;
+
+  container.innerHTML = `
+    <div style="background:#fff;border-bottom:var(--border);">
+      ${cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-img">${item.emoji}</div>
+          <div class="cart-info">
+            <div class="cart-name">${item.name}</div>
+            <div class="cart-farm">${item.farm}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div class="cart-price">${(item.price * item.qty).toLocaleString()}원</div>
+              <div class="qty-row">
+                <button class="qty-btn" onclick="updateQty(${item.id},-1)">−</button>
+                <span class="qty-num">${item.qty}</span>
+                <button class="qty-btn" onclick="updateQty(${item.id},1)">+</button>
+              </div>
+            </div>
+          </div>
+          <button class="delete-btn" onclick="removeItem(${item.id})"><i class="ti ti-x"></i></button>
+        </div>`).join('')}
+    </div>
+    <div class="order-summary">
+      <h3 style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:10px;">주문 금액</h3>
+      <div class="summary-row"><span class="summary-key">상품 금액</span><span class="summary-val">${total.toLocaleString()}원</span></div>
+      <div class="summary-row">
+        <span class="summary-key">배송비</span>
+        <span class="summary-val" style="${!delivery?'color:var(--g-dark)':''}">${delivery ? delivery.toLocaleString()+'원' : '무료'}</span>
+      </div>
+      ${delivery ? '' : '<div style="font-size:11px;color:var(--g-dark);font-weight:700;text-align:right;margin-top:-4px;">3만원 이상 무료배송</div>'}
+      <div class="summary-row summary-total">
+        <span class="summary-key">총 결제 금액</span>
+        <span class="summary-val">${(total+delivery).toLocaleString()}원</span>
+      </div>
+    </div>
+    <div style="padding:0 16px;margin-bottom:8px;">
+      <div style="background:var(--yellow);border:var(--border);border-radius:10px;padding:12px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:18px;">🎁</span>
+        첫 구매 쿠폰 <span style="color:var(--orange)">3,000원</span> 자동 적용됐어요!
+      </div>
+    </div>`;
+
+  btn.textContent = `${(total + delivery).toLocaleString()}원 주문하기`;
+}
+
+renderCart();
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>아삭 — 과일 품질 리뷰 직거래 플랫폼</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    /* ── 히어로 ── */
+    .hero {
+      background: var(--g);
+      padding: 20px 16px 18px;
+      border-bottom: var(--border);
+    }
+    .season-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--yellow); border: var(--border);
+      color: var(--ink); font-size: 12px; font-weight: 800;
+      padding: 4px 10px; border-radius: 99px; margin-bottom: 14px;
+    }
+    .season-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--ink);
+    }
+    .hero-title-box {
+      background: #fff; border: var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px; width: 100%;
+    }
+    .hero-title {
+      font-size: 20px; font-weight: 800; line-height: 1.4;
+      color: var(--ink); letter-spacing: -0.5px;
+    }
+    .hero-title span { color: var(--g-dark); }
+    .hero-sub {
+      font-size: 13px; color: rgba(255,255,255,0.95);
+      line-height: 1.6; margin-bottom: 16px; font-weight: 600;
+    }
+    .search-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; border: var(--border); border-radius: 99px;
+      padding: 10px 16px; cursor: pointer;
+    }
+    .search-bar i { color: var(--ink); font-size: 18px; }
+    .search-bar span { font-size: 14px; color: var(--ink3); }
+
+    /* ── 카테고리 ── */
+    .category-row {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding: 16px 16px 12px;
+      background: #fff; border-bottom: var(--border);
+      scrollbar-width: none;
+    }
+    .category-row::-webkit-scrollbar { display: none; }
+    .cat-chip { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    .cat-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--g-pale); border: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; transition: all 0.15s;
+    }
+    .cat-chip.active .cat-icon { background: var(--yellow); }
+    .cat-chip:hover .cat-icon { transform: translateY(-2px); }
+    .cat-chip.active .cat-icon { transform: translateY(-2px); }
+    .cat-label { font-size: 11px; font-weight: 800; color: var(--ink); }
+    .cat-chip.active .cat-label { color: var(--g-deep); }
+
+    /* ── CTA 배너 ── */
+    .cta-banner {
+      margin: 0 16px 16px;
+      background: var(--g); border: var(--border); border-radius: var(--r);
+      padding: 20px;
+    }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .cta-text h3 {
+      font-family: 'Gaegu', cursive; font-size: 20px; font-weight: 700;
+      color: #fff; line-height: 1.3; text-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+    .cta-text p { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.9); margin-top: 4px; }
+    .cta-icon { font-size: 44px; }
+    .cta-btn-wrap { width: 100%; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 탑바 -->
+  <div class="topbar">
+    <a href="index.html" class="logo">
+      <span class="logo-emoji">🍉</span>
+      <span class="logo-text">아삭</span>
+    </a>
+    <div class="topbar-icons">
+      <a href="notifications.html" class="icon-btn"><i class="ti ti-bell"></i></a>
+      <a href="cart.html" class="icon-btn"><i class="ti ti-shopping-cart"></i></a>
+      <a href="mypage.html" class="icon-btn"><i class="ti ti-user-circle"></i></a>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- 히어로 -->
+    <div class="hero">
+      <div class="season-tag">
+        <span class="season-dot pulse"></span>
+        지금 제철 — 샤인머스캣·복숭아
+      </div>
+      <div class="hero-title-box">
+        <p class="hero-title">"한 입 베어물기 전에<br><span>이미 알 수 있다면?</span>"</p>
+      </div>
+      <p class="hero-sub">구매 인증 리뷰로 확인한 진짜 당도,<br>농가 직거래로 더 신선하게.</p>
+      <div class="search-bar">
+        <i class="ti ti-search"></i>
+        <span>과일, 농가, 품종 검색</span>
+      </div>
+    </div>
+
+    <!-- 카테고리 -->
+    <div class="category-row">
+      <div class="cat-chip active">
+        <div class="cat-icon">🍇</div>
+        <span class="cat-label">샤인머스캣</span>
+      </div>
+      <div class="cat-chip">
+        <div class="cat-icon">🍑</div>
+        <span class="cat-label">복숭아</span>
+      </div>
+      <div class="cat-chip">
+        <div class="cat-icon">🍎</div>
+        <span class="cat-label">사과</span>
+      </div>
+      <div class="cat-chip">
+        <div class="cat-icon">🍐</div>
+        <span class="cat-label">배</span>
+      </div>
+      <div class="cat-chip">
+        <div class="cat-icon">🍊</div>
+        <span class="cat-label">감귤</span>
+      </div>
+      <div class="cat-chip">
+        <div class="cat-icon">🍓</div>
+        <span class="cat-label">딸기</span>
+      </div>
+    </div>
+
+    <!-- 지금 핫한 과일 -->
+    <div class="section-hd fade-up">
+      <span class="section-title">지금 핫한 과일 🔥</span>
+      <a href="explore.html" class="section-more">전체보기</a>
+    </div>
+    <div class="product-grid">
+      <a href="product.html" class="product-card fade-up">
+        <div class="product-img">
+          🍇
+          <div class="product-badge"><span class="pill pill-green"><i class="ti ti-leaf" style="font-size:10px"></i> 아삭 인증</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-farm">✓ 정병수 농가 · 경북 상주</div>
+          <div class="product-name">2024 샤인머스캣 2kg</div>
+          <div class="brix-tag"><span class="brix-val">17.2</span><span class="brix-unit">Brix</span></div>
+          <div style="display:flex;align-items:center;margin-bottom:4px">
+            <span style="font-size:12px;color:var(--orange)">★★★★★</span>
+            <span style="font-size:11px;color:var(--ink3);margin-left:4px;font-weight:700">42개</span>
+          </div>
+          <div class="product-price-row">
+            <span class="product-price">38,000원</span>
+            <button class="cart-btn" onclick="event.preventDefault()">🛒</button>
+          </div>
+        </div>
+      </a>
+      <a href="product.html" class="product-card fade-up">
+        <div class="product-img" style="background:#fff3e0">
+          🍑
+          <div class="product-badge"><span class="pill pill-green"><i class="ti ti-leaf" style="font-size:10px"></i> 아삭 인증</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-farm">✓ 김철수 농가 · 충남 천안</div>
+          <div class="product-name">천도복숭아 특품 3kg</div>
+          <div class="brix-tag"><span class="brix-val">13.8</span><span class="brix-unit">Brix</span></div>
+          <div style="display:flex;align-items:center;margin-bottom:4px">
+            <span style="font-size:12px;color:var(--orange)">★★★★</span><span style="font-size:12px;color:#ddd">★</span>
+            <span style="font-size:11px;color:var(--ink3);margin-left:4px;font-weight:700">28개</span>
+          </div>
+          <div class="product-price-row">
+            <span class="product-price">29,000원</span>
+            <button class="cart-btn" onclick="event.preventDefault()">🛒</button>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- AI 요약 카드 -->
+    <div class="ai-card fade-up">
+      <div class="ai-header">
+        <span class="ai-label"><i class="ti ti-sparkles"></i> AI 리뷰 요약</span>
+        <span class="ai-basis">리뷰 42개 기반</span>
+      </div>
+      <p class="ai-text">평균 당도 <strong>17.2 Brix</strong>, 과즙 4점/5점. 껍질 얇고 씨 없음. <strong>9월 중순 이후 출하분</strong>이 더 달다는 리뷰 다수.</p>
+      <span class="ai-filter">최근 2주 출하분만 보기 <i class="ti ti-arrow-right" style="font-size:12px"></i></span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 믿을 수 있는 농가 -->
+    <div class="section-hd fade-up">
+      <span class="section-title">믿을 수 있는 농가 🌾</span>
+      <a href="explore.html" class="section-more">전체보기</a>
+    </div>
+    <div style="padding:0 16px;display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+      <a href="farm.html" class="farm-card fade-up">
+        <div class="farm-avatar-wrap">
+          <div class="farm-avatar">🧑‍🌾</div>
+          <div class="farm-cert">✓</div>
+        </div>
+        <div class="farm-info">
+          <div style="display:flex;align-items:center;margin-bottom:3px">
+            <span class="farm-name">정병수 농가</span>
+            <span class="farm-tag">경북 상주</span>
+          </div>
+          <div class="farm-stats">운영 <strong>7년</strong> &nbsp;·&nbsp; 리뷰 <strong>234개</strong> &nbsp;·&nbsp; 평점 <strong>4.9</strong></div>
+          <div class="farm-memo">"올해 일조량이 좋아 예년보다 단 맛이 강합니다. 9월 말까지 출하 예정이에요."</div>
+        </div>
+        <button class="follow-btn following" onclick="event.preventDefault()">팔로잉</button>
+      </a>
+      <a href="farm.html" class="farm-card fade-up">
+        <div class="farm-avatar-wrap">
+          <div class="farm-avatar">👩‍🌾</div>
+          <div class="farm-cert">✓</div>
+        </div>
+        <div class="farm-info">
+          <div style="display:flex;align-items:center;margin-bottom:3px">
+            <span class="farm-name">박순희 농가</span>
+            <span class="farm-tag">충남 천안</span>
+          </div>
+          <div class="farm-stats">운영 <strong>12년</strong> &nbsp;·&nbsp; 리뷰 <strong>187개</strong> &nbsp;·&nbsp; 평점 <strong>4.8</strong></div>
+          <div class="farm-memo">"무농약 재배로 키운 천도복숭아예요. 아이들 간식으로 안심하고 드셔도 됩니다."</div>
+        </div>
+        <button class="follow-btn" onclick="event.preventDefault()">팔로우</button>
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 최근 리뷰 -->
+    <div class="section-hd fade-up">
+      <span class="section-title">최근 리뷰 ✍️</span>
+      <a href="explore.html" class="section-more">전체보기</a>
+    </div>
+    <div class="scroll-x">
+      <div class="review-card fade-up" style="flex-shrink:0;width:240px;">
+        <div class="reviewer-row">
+          <div class="reviewer-avatar">민</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="reviewer-name">김민지</span>
+              <span class="reviewer-level">테이스터 Lv.3</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px"><span class="pill pill-green-outline"><i class="ti ti-circle-check" style="font-size:12px"></i> 구매 인증</span></div>
+        <div class="quality-bars">
+          <div class="qbar-row"><span class="qbar-label">당도</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+          <div class="qbar-row"><span class="qbar-label">과즙</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+          <div class="qbar-row"><span class="qbar-label">식감</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+        </div>
+        <p class="review-text">진짜 달아요! 직접 당도계로 재봤더니 18.2브릭스. 껍질도 얇고 씨도 없었어요.</p>
+        <div class="review-footer">
+          <span class="review-date">9월 22일 · 9월 3주차 수확분</span>
+          <span class="pill pill-orange">+1000P</span>
+        </div>
+      </div>
+      <div class="review-card fade-up" style="flex-shrink:0;width:240px;">
+        <div class="reviewer-row">
+          <div class="reviewer-avatar" style="background:var(--pink-light);color:#c0006e">서</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="reviewer-name">이서연</span>
+              <span class="reviewer-level">테이스터 Lv.2</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px"><span class="pill pill-green-outline"><i class="ti ti-circle-check" style="font-size:12px"></i> 구매 인증</span></div>
+        <div class="quality-bars">
+          <div class="qbar-row"><span class="qbar-label">당도</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+          <div class="qbar-row"><span class="qbar-label">과즙</span><div class="qbar-track"><div class="qbar-fill" style="width:92%"></div></div><span class="qbar-val">5</span></div>
+          <div class="qbar-row"><span class="qbar-label">식감</span><div class="qbar-track"><div class="qbar-fill" style="width:80%"></div></div><span class="qbar-val">4</span></div>
+        </div>
+        <p class="review-text">아이들이 너무 좋아해요. 농약 걱정 없이 먹일 수 있어서 더 좋고요.</p>
+        <div class="review-footer">
+          <span class="review-date">9월 20일 · 9월 3주차 수확분</span>
+          <span class="pill pill-orange">+500P</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CTA 배너 -->
+    <div class="section-hd" style="padding-bottom:6px;">
+      <span class="section-title"></span>
+    </div>
+    <div class="cta-banner fade-up">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h3>맛이 어땠어요?<br>10초면 돼요 🍇</h3>
+          <p>리뷰 남기고 최대 1,000P 받아가세요</p>
+        </div>
+        <span class="cta-icon">🌿</span>
+      </div>
+      <a href="review.html" class="btn-yellow" style="display:block;text-align:center;text-decoration:none;padding:12px 0;border-radius:99px;font-weight:800;font-size:14px;">
+        리뷰 쓰러 가기 ↗
+      </a>
+    </div>
+
+  </div><!-- /page-content -->
+
+  <!-- 바텀 네비 -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+      <i class="ti ti-home"></i>
+      <span>홈</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="explore.html" class="nav-item">
+      <i class="ti ti-search"></i>
+      <span>탐색</span>
+    </a>
+    <a href="review.html" class="nav-item">
+      <i class="ti ti-pencil"></i>
+      <span>리뷰</span>
+    </a>
+    <a href="farm.html" class="nav-item">
+      <i class="ti ti-building-store"></i>
+      <span>농가</span>
+    </a>
+    <a href="mypage.html" class="nav-item">
+      <i class="ti ti-user"></i>
+      <span>마이</span>
+    </a>
+  </nav>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

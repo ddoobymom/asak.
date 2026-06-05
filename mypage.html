@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>마이페이지 — 아삭</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    .profile-header {
+      background: var(--g); border-bottom: var(--border);
+      padding: 24px 16px 20px;
+    }
+    .profile-row { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .avatar {
+      width:64px; height:64px; border-radius:99px;
+      background:#fff; border:var(--border);
+      display:flex; align-items:center; justify-content:center; font-size:32px;
+      flex-shrink:0;
+    }
+    .profile-name { font-size:18px; font-weight:800; color:#fff; margin-bottom:3px; }
+    .profile-level {
+      display:inline-flex; align-items:center; gap:4px;
+      background:var(--yellow); color:var(--ink); border:var(--border);
+      font-size:11px; font-weight:800; padding:3px 10px; border-radius:99px;
+    }
+
+    .point-card {
+      background:var(--yellow); border:var(--border); border-radius:var(--r);
+      padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+    }
+    .point-val { font-size:26px; font-weight:800; color:var(--ink); }
+    .point-label { font-size:12px; font-weight:700; color:var(--ink3); margin-bottom:4px; }
+    .point-history-btn {
+      background:#fff; border:var(--border); border-radius:99px;
+      padding:7px 14px; font-size:12px; font-weight:800; cursor:pointer;
+      font-family:inherit;
+    }
+
+    .menu-section { background:#fff; border-top:var(--border); border-bottom:var(--border); }
+    .menu-group-title { font-size:12px; font-weight:800; color:var(--ink3); padding:14px 16px 6px; }
+    .menu-item {
+      display:flex; align-items:center; padding:14px 16px;
+      border-bottom:1px solid var(--g-pale); cursor:pointer;
+      text-decoration:none; color:inherit; transition:background .15s;
+    }
+    .menu-item:hover { background:var(--g-pale); }
+    .menu-item:last-child { border-bottom:none; }
+    .menu-icon { width:36px; height:36px; border-radius:10px; background:var(--g-light); border:1.5px solid var(--g-dark); display:flex; align-items:center; justify-content:center; font-size:18px; margin-right:12px; flex-shrink:0; }
+    .menu-text { flex:1; }
+    .menu-title { font-size:14px; font-weight:700; color:var(--ink); }
+    .menu-sub { font-size:11px; color:var(--ink3); font-weight:600; margin-top:1px; }
+    .menu-arrow { color:var(--ink3); font-size:18px; }
+    .menu-badge {
+      background:var(--orange); color:#fff; border-radius:99px;
+      font-size:10px; font-weight:800; padding:2px 7px; margin-right:8px;
+    }
+
+    .follow-farm-scroll {
+      display:flex; gap:10px; overflow-x:auto;
+      padding:12px 16px; scrollbar-width:none;
+    }
+    .follow-farm-scroll::-webkit-scrollbar { display:none; }
+    .follow-farm-card {
+      flex-shrink:0; text-align:center; text-decoration:none;
+      cursor:pointer;
+    }
+    .follow-farm-avatar {
+      width:52px; height:52px; border-radius:14px;
+      background:var(--g-light); border:var(--border);
+      display:flex; align-items:center; justify-content:center;
+      font-size:26px; margin-bottom:5px; position:relative;
+    }
+    .follow-farm-cert {
+      position:absolute; bottom:-3px; right:-3px;
+      width:16px; height:16px; border-radius:50%;
+      background:var(--g); border:2px solid #fff;
+      font-size:8px; color:#fff; font-weight:800;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .follow-farm-name { font-size:10px; font-weight:800; color:var(--ink); }
+
+    .stats-row {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:0; background:#fff; border-top:var(--border); border-bottom:var(--border);
+    }
+    .stat-box { text-align:center; padding:14px 0; border-right:1px solid var(--g-pale); }
+    .stat-box:last-child { border-right:none; }
+    .stat-n { font-size:20px; font-weight:800; color:var(--ink); }
+    .stat-l { font-size:10px; color:var(--ink3); font-weight:700; margin-top:2px; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <a href="index.html" class="logo">
+      <span class="logo-emoji">🍉</span>
+      <span class="logo-text">아삭</span>
+    </a>
+    <div class="topbar-icons">
+      <a href="notifications.html" class="icon-btn"><i class="ti ti-bell"></i></a>
+      <a href="cart.html" class="icon-btn"><i class="ti ti-shopping-cart"></i></a>
+    </div>
+  </div>
+
+  <div class="page-content" style="padding-bottom:16px;">
+
+    <!-- 프로필 헤더 -->
+    <div class="profile-header">
+      <div class="profile-row">
+        <div class="avatar">🍇</div>
+        <div>
+          <div class="profile-name">김민지님</div>
+          <span class="profile-level">✦ 아삭 테이스터 Lv.3</span>
+        </div>
+      </div>
+      <div class="point-card">
+        <div>
+          <div class="point-label">보유 포인트</div>
+          <div><span class="point-val" id="myPoints">4,500</span><span style="font-size:14px;font-weight:700;color:var(--ink);margin-left:2px;">P</span></div>
+        </div>
+        <button class="point-history-btn" onclick="showToast('포인트 내역을 확인해요 💰')">내역 보기</button>
+      </div>
+    </div>
+
+    <!-- 활동 통계 -->
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-n">12</div><div class="stat-l">구매</div></div>
+      <div class="stat-box"><div class="stat-n">8</div><div class="stat-l">리뷰</div></div>
+      <div class="stat-box"><div class="stat-n">7</div><div class="stat-l">팔로우 농가</div></div>
+    </div>
+
+    <!-- 팔로우 농가 -->
+    <div style="padding:14px 0 0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0 16px 8px;">
+        <span style="font-size:15px;font-weight:800;color:var(--ink);">팔로우 농가 🌾</span>
+        <span style="font-size:12px;font-weight:800;color:var(--g-dark);">전체보기</span>
+      </div>
+      <div class="follow-farm-scroll">
+        <a href="farm.html" class="follow-farm-card">
+          <div class="follow-farm-avatar">🧑‍🌾<div class="follow-farm-cert">✓</div></div>
+          <div class="follow-farm-name">정병수 농가</div>
+        </a>
+        <a href="farm.html" class="follow-farm-card">
+          <div class="follow-farm-avatar">👩‍🌾<div class="follow-farm-cert">✓</div></div>
+          <div class="follow-farm-name">박순희 농가</div>
+        </a>
+        <a href="farm.html" class="follow-farm-card">
+          <div class="follow-farm-avatar">👨‍🌾</div>
+          <div class="follow-farm-name">강동원 농가</div>
+        </a>
+        <a href="farm.html" class="follow-farm-card">
+          <div class="follow-farm-avatar">🧑‍🌾<div class="follow-farm-cert">✓</div></div>
+          <div class="follow-farm-name">윤서진 농가</div>
+        </a>
+        <a href="farm.html" class="follow-farm-card">
+          <div class="follow-farm-avatar">👩‍🌾</div>
+          <div class="follow-farm-name">최영호 농가</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 주문/구매 -->
+    <div class="menu-section">
+      <div class="menu-group-title">주문 · 구매</div>
+      <a href="cart.html" class="menu-item">
+        <div class="menu-icon">🛒</div>
+        <div class="menu-text">
+          <div class="menu-title">장바구니</div>
+          <div class="menu-sub">담아둔 과일 2개</div>
+        </div>
+        <span class="menu-badge">2</span>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+      <a href="#" class="menu-item" onclick="showToast('주문 내역을 확인해요 📦'); return false;">
+        <div class="menu-icon">📦</div>
+        <div class="menu-text">
+          <div class="menu-title">주문 내역</div>
+          <div class="menu-sub">최근 주문 2024.09.22</div>
+        </div>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+      <a href="review.html" class="menu-item">
+        <div class="menu-icon">✍️</div>
+        <div class="menu-text">
+          <div class="menu-title">리뷰 작성 대기</div>
+          <div class="menu-sub">작성 가능한 리뷰 3개</div>
+        </div>
+        <span class="menu-badge">3</span>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+    </div>
+
+    <div class="divider" style="height:4px;"></div>
+
+    <!-- 내 활동 -->
+    <div class="menu-section">
+      <div class="menu-group-title">내 활동</div>
+      <a href="#" class="menu-item" onclick="showToast('내가 쓴 리뷰를 확인해요 ✍️'); return false;">
+        <div class="menu-icon">⭐</div>
+        <div class="menu-text">
+          <div class="menu-title">내 리뷰</div>
+          <div class="menu-sub">작성한 리뷰 8개</div>
+        </div>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+      <a href="#" class="menu-item" onclick="showToast('포인트 내역을 확인해요 💰'); return false;">
+        <div class="menu-icon">💰</div>
+        <div class="menu-text">
+          <div class="menu-title">포인트 내역</div>
+          <div class="menu-sub">4,500P 보유 중</div>
+        </div>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+      <a href="#" class="menu-item" onclick="showToast('쿠폰함을 확인해요 🎟️'); return false;">
+        <div class="menu-icon">🎟️</div>
+        <div class="menu-text">
+          <div class="menu-title">쿠폰함</div>
+          <div class="menu-sub">사용 가능 쿠폰 1개</div>
+        </div>
+        <span class="menu-badge">1</span>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+    </div>
+
+    <div class="divider" style="height:4px;"></div>
+
+    <!-- 설정 -->
+    <div class="menu-section">
+      <div class="menu-group-title">설정</div>
+      <a href="notifications.html" class="menu-item">
+        <div class="menu-icon">🔔</div>
+        <div class="menu-text">
+          <div class="menu-title">알림 설정</div>
+          <div class="menu-sub">팔로우 농가 수확 알림 켜짐</div>
+        </div>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+      <a href="#" class="menu-item" onclick="showToast('프로필 설정이에요 👤'); return false;">
+        <div class="menu-icon">👤</div>
+        <div class="menu-text">
+          <div class="menu-title">프로필 설정</div>
+          <div class="menu-sub">닉네임, 사진 변경</div>
+        </div>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+      <a href="dashboard.html" class="menu-item">
+        <div class="menu-icon">🌾</div>
+        <div class="menu-text">
+          <div class="menu-title">농가 파트너 센터</div>
+          <div class="menu-sub">판매 관리 대시보드</div>
+        </div>
+        <i class="ti ti-chevron-right menu-arrow"></i>
+      </a>
+    </div>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="ti ti-home"></i><span>홈</span></a>
+    <a href="explore.html" class="nav-item"><i class="ti ti-search"></i><span>탐색</span></a>
+    <a href="review.html" class="nav-item"><i class="ti ti-pencil"></i><span>리뷰</span></a>
+    <a href="farm.html" class="nav-item"><i class="ti ti-building-store"></i><span>농가</span></a>
+    <a href="mypage.html" class="nav-item active"><i class="ti ti-user"></i><span>마이</span><div class="nav-dot"></div></a>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

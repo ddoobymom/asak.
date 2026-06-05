@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>탐색 — 아삭</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    .search-header { background:#fff; padding:12px 16px; border-bottom:var(--border); }
+    .search-input-wrap {
+      display:flex; align-items:center; gap:8px;
+      background:var(--g-pale); border:var(--border); border-radius:99px;
+      padding:10px 16px;
+    }
+    .search-input-wrap input {
+      flex:1; border:none; background:transparent; font-family:inherit;
+      font-size:14px; color:var(--ink); outline:none;
+    }
+    .search-input-wrap input::placeholder { color:var(--ink3); }
+
+    .filter-row {
+      display:flex; gap:6px; overflow-x:auto; padding:12px 16px;
+      background:#fff; border-bottom:var(--border); scrollbar-width:none;
+    }
+    .filter-row::-webkit-scrollbar { display:none; }
+    .filter-chip {
+      flex-shrink:0; padding:6px 14px; border-radius:99px;
+      border:var(--border); background:#fff; font-size:12px; font-weight:800;
+      cursor:pointer; transition:all .15s; font-family:inherit; white-space:nowrap;
+    }
+    .filter-chip.active { background:var(--yellow); }
+
+    .sort-row {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 16px; border-bottom:1px solid var(--g-pale);
+    }
+    .sort-count { font-size:13px; font-weight:700; color:var(--ink3); }
+    .sort-select {
+      font-family:inherit; font-size:12px; font-weight:800; color:var(--ink);
+      border:var(--border); border-radius:8px; padding:5px 10px;
+      background:#fff; cursor:pointer; outline:none;
+    }
+
+    .empty-state {
+      display:flex; flex-direction:column; align-items:center;
+      justify-content:center; padding:60px 20px; gap:12px;
+    }
+    .empty-state .emoji { font-size:48px; }
+    .empty-state p { font-size:15px; font-weight:700; color:var(--ink3); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <a href="index.html" class="logo">
+      <span class="logo-emoji">🍉</span>
+      <span class="logo-text">아삭</span>
+    </a>
+    <div class="topbar-icons">
+      <a href="cart.html" class="icon-btn"><i class="ti ti-shopping-cart"></i></a>
+    </div>
+  </div>
+
+  <div class="search-header">
+    <div class="search-input-wrap">
+      <i class="ti ti-search" style="color:var(--ink);font-size:18px;"></i>
+      <input type="text" id="searchInput" placeholder="과일, 농가, 품종 검색" oninput="filterProducts()">
+      <i class="ti ti-x" id="clearBtn" style="color:var(--ink3);font-size:16px;cursor:pointer;display:none;" onclick="clearSearch()"></i>
+    </div>
+  </div>
+
+  <div class="filter-row" id="filterRow">
+    <button class="filter-chip active" onclick="setFilter(this,'전체')">전체</button>
+    <button class="filter-chip" onclick="setFilter(this,'샤인머스캣')">🍇 샤인머스캣</button>
+    <button class="filter-chip" onclick="setFilter(this,'복숭아')">🍑 복숭아</button>
+    <button class="filter-chip" onclick="setFilter(this,'사과')">🍎 사과</button>
+    <button class="filter-chip" onclick="setFilter(this,'배')">🍐 배</button>
+    <button class="filter-chip" onclick="setFilter(this,'감귤')">🍊 감귤</button>
+    <button class="filter-chip" onclick="setFilter(this,'딸기')">🍓 딸기</button>
+  </div>
+
+  <div class="sort-row">
+    <span class="sort-count" id="sortCount">상품 12개</span>
+    <select class="sort-select" onchange="sortProducts(this.value)">
+      <option value="popular">인기순</option>
+      <option value="brix">당도 높은순</option>
+      <option value="price_asc">낮은 가격순</option>
+      <option value="price_desc">높은 가격순</option>
+      <option value="review">리뷰 많은순</option>
+    </select>
+  </div>
+
+  <div class="page-content">
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <span class="emoji">🔍</span>
+      <p>검색 결과가 없어요</p>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="ti ti-home"></i><span>홈</span></a>
+    <a href="explore.html" class="nav-item active"><i class="ti ti-search"></i><span>탐색</span><div class="nav-dot"></div></a>
+    <a href="review.html" class="nav-item"><i class="ti ti-pencil"></i><span>리뷰</span></a>
+    <a href="farm.html" class="nav-item"><i class="ti ti-building-store"></i><span>농가</span></a>
+    <a href="mypage.html" class="nav-item"><i class="ti ti-user"></i><span>마이</span></a>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+<script>
+const ALL_PRODUCTS = [
+  { id:1, emoji:'🍇', name:'2024 샤인머스캣 2kg', farm:'정병수 농가', region:'경북 상주', category:'샤인머스캣', brix:17.2, price:38000, reviews:42, stars:5, cert:true },
+  { id:2, emoji:'🍇', name:'2024 샤인머스캣 3kg', farm:'정병수 농가', region:'경북 상주', category:'샤인머스캣', brix:17.5, price:54000, reviews:38, stars:5, cert:true },
+  { id:3, emoji:'🍇', name:'샤인머스캣 선물세트 4kg', farm:'정병수 농가', region:'경북 상주', category:'샤인머스캣', brix:17.0, price:68000, reviews:24, stars:5, cert:true },
+  { id:4, emoji:'🍇', name:'샤인머스캣 소량 1kg', farm:'이민준 농가', region:'경남 거창', category:'샤인머스캣', brix:16.5, price:20000, reviews:15, stars:4, cert:false },
+  { id:5, emoji:'🍑', name:'천도복숭아 특품 3kg', farm:'김철수 농가', region:'충남 천안', category:'복숭아', brix:13.8, price:29000, reviews:28, stars:4, cert:true },
+  { id:6, emoji:'🍑', name:'황도복숭아 2kg', farm:'박순희 농가', region:'충남 천안', category:'복숭아', brix:14.2, price:26000, reviews:19, stars:4, cert:true },
+  { id:7, emoji:'🍑', name:'백도복숭아 특상 2kg', farm:'최영호 농가', region:'경북 청도', category:'복숭아', brix:13.5, price:32000, reviews:11, stars:5, cert:false },
+  { id:8, emoji:'🍎', name:'홍로 사과 5kg', farm:'강동원 농가', region:'경북 영주', category:'사과', brix:14.8, price:35000, reviews:33, stars:5, cert:true },
+  { id:9, emoji:'🍎', name:'부사 사과 10kg', farm:'윤서진 농가', region:'경북 청송', category:'사과', brix:15.2, price:48000, reviews:27, stars:4, cert:true },
+  { id:10, emoji:'🍐', name:'신고배 5kg', farm:'조민서 농가', region:'충남 나주', category:'배', brix:12.8, price:42000, reviews:16, stars:4, cert:true },
+  { id:11, emoji:'🍊', name:'한라봉 3kg', farm:'제주 서귀포 농가', region:'제주 서귀포', category:'감귤', brix:13.5, price:28000, reviews:44, stars:5, cert:true },
+  { id:12, emoji:'🍓', name:'설향 딸기 500g x2', farm:'하나 딸기농장', region:'충남 논산', category:'딸기', brix:11.2, price:22000, reviews:31, stars:5, cert:true },
+];
+
+let currentFilter = '전체';
+let currentSort = 'popular';
+let currentSearch = '';
+
+function renderProducts(list) {
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyState');
+  document.getElementById('sortCount').textContent = `상품 ${list.length}개`;
+  if (!list.length) { grid.innerHTML=''; empty.style.display='flex'; return; }
+  empty.style.display = 'none';
+  grid.innerHTML = list.map(p => `
+    <a href="product.html" class="product-card fade-up">
+      <div class="product-img" style="${p.category==='복숭아'?'background:#fff3e0':''}">
+        ${p.emoji}
+        <div class="product-badge">
+          ${p.cert ? `<span class="pill pill-green" style="font-size:9px"><i class="ti ti-leaf" style="font-size:9px"></i> 아삭 인증</span>` : ''}
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-farm">${p.cert?'✓ ':''} ${p.farm} · ${p.region}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="brix-tag"><span class="brix-val">${p.brix}</span><span class="brix-unit">Brix</span></div>
+        <div style="display:flex;align-items:center;margin-bottom:4px">
+          <span style="font-size:11px;color:var(--orange)">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</span>
+          <span style="font-size:10px;color:var(--ink3);margin-left:3px;font-weight:700">${p.reviews}개</span>
+        </div>
+        <div class="product-price-row">
+          <span class="product-price">${p.price.toLocaleString()}원</span>
+          <button class="cart-btn" onclick="event.preventDefault()">🛒</button>
+        </div>
+      </div>
+    </a>`).join('');
+  initCartButtons();
+}
+
+function getFiltered() {
+  let list = [...ALL_PRODUCTS];
+  if (currentFilter !== '전체') list = list.filter(p => p.category === currentFilter);
+  if (currentSearch) list = list.filter(p =>
+    p.name.includes(currentSearch) || p.farm.includes(currentSearch) ||
+    p.category.includes(currentSearch) || p.region.includes(currentSearch)
+  );
+  if (currentSort === 'brix') list.sort((a,b) => b.brix - a.brix);
+  else if (currentSort === 'price_asc') list.sort((a,b) => a.price - b.price);
+  else if (currentSort === 'price_desc') list.sort((a,b) => b.price - a.price);
+  else if (currentSort === 'review') list.sort((a,b) => b.reviews - a.reviews);
+  return list;
+}
+
+function setFilter(el, val) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = val;
+  renderProducts(getFiltered());
+}
+
+function sortProducts(val) { currentSort = val; renderProducts(getFiltered()); }
+
+function filterProducts() {
+  const v = document.getElementById('searchInput').value;
+  currentSearch = v;
+  document.getElementById('clearBtn').style.display = v ? '' : 'none';
+  renderProducts(getFiltered());
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  currentSearch = '';
+  document.getElementById('clearBtn').style.display = 'none';
+  renderProducts(getFiltered());
+}
+
+renderProducts(getFiltered());
+</script>
+</body>
+</html>

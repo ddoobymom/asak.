@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>알림 — 아삭</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    .notif-item {
+      display:flex; gap:12px; padding:14px 16px;
+      border-bottom:1px solid var(--g-pale);
+      background:#fff; cursor:pointer; transition:background .15s;
+      text-decoration:none; color:inherit;
+    }
+    .notif-item:hover { background:var(--g-pale); }
+    .notif-item.unread { background:var(--g-pale); }
+    .notif-icon {
+      width:44px; height:44px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:22px; flex-shrink:0; border:var(--border);
+    }
+    .notif-icon.harvest { background:var(--g-light); }
+    .notif-icon.review  { background:var(--pink-light); }
+    .notif-icon.point   { background:#fff3e0; }
+    .notif-icon.system  { background:var(--yellow); }
+    .notif-body { flex:1; min-width:0; }
+    .notif-title { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:3px; line-height:1.4; }
+    .notif-desc  { font-size:12px; color:var(--ink3); font-weight:600; margin-bottom:4px; }
+    .notif-time  { font-size:11px; color:var(--ink3); font-weight:600; }
+    .unread-dot  { width:8px; height:8px; border-radius:50%; background:var(--orange); flex-shrink:0; margin-top:4px; }
+
+    .notif-date-header {
+      padding:10px 16px 6px; font-size:12px; font-weight:800;
+      color:var(--ink3); background:var(--g-pale);
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar white">
+    <a href="index.html" class="topbar-back"><i class="ti ti-arrow-left"></i> 뒤로</a>
+    <span class="topbar-title">알림</span>
+    <button onclick="markAllRead()" style="margin-left:auto;background:none;border:none;font-size:12px;font-weight:800;color:var(--g-dark);cursor:pointer;font-family:inherit;">전체 읽음</button>
+  </div>
+
+  <div class="page-content" id="notifList" style="padding-bottom:16px;"></div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="ti ti-home"></i><span>홈</span></a>
+    <a href="explore.html" class="nav-item"><i class="ti ti-search"></i><span>탐색</span></a>
+    <a href="review.html" class="nav-item"><i class="ti ti-pencil"></i><span>리뷰</span></a>
+    <a href="farm.html" class="nav-item"><i class="ti ti-building-store"></i><span>농가</span></a>
+    <a href="mypage.html" class="nav-item"><i class="ti ti-user"></i><span>마이</span></a>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+<script>
+const NOTIFS = [
+  { id:1, type:'harvest', icon:'🍇', title:'정병수 농가에서 올해 마지막 수확분을 올렸어요!', desc:'2024 샤인머스캣 2kg · 38,000원', time:'방금 전', unread:true, link:'product.html' },
+  { id:2, type:'review', icon:'✍️', title:'리뷰 작성을 기다리고 있어요', desc:'천도복숭아 특품 3kg 구매 후 3일 경과', time:'1시간 전', unread:true, link:'review.html' },
+  { id:3, type:'point', icon:'💰', title:'포인트가 적립됐어요 +500P', desc:'샤인머스캣 리뷰 작성 보상', time:'2시간 전', unread:true, link:'mypage.html' },
+  { id:4, type:'harvest', icon:'🍑', title:'박순희 농가 복숭아 시즌 마감 예정', desc:'이번 주 일요일까지만 주문 가능해요', time:'어제', unread:false, link:'product.html' },
+  { id:5, type:'system', icon:'🎉', title:'아삭 테이스터 Lv.3 달성!', desc:'리뷰 8개 작성을 달성했어요. 다음은 Lv.4!', time:'어제', unread:false, link:'mypage.html' },
+  { id:6, type:'point', icon:'💰', title:'첫 구매 쿠폰이 지급됐어요 🎁', desc:'3,000원 할인 쿠폰 · 7일 내 사용 가능', time:'3일 전', unread:false, link:'mypage.html' },
+  { id:7, type:'harvest', icon:'🍎', title:'강동원 농가 홍로 사과 입고!', desc:'2024 홍로 사과 5kg · 35,000원', time:'4일 전', unread:false, link:'product.html' },
+];
+
+function markAllRead() {
+  document.querySelectorAll('.notif-item').forEach(el => el.classList.remove('unread'));
+  document.querySelectorAll('.unread-dot').forEach(el => el.remove());
+  showToast('모든 알림을 읽었어요 ✓');
+}
+
+function render() {
+  const container = document.getElementById('notifList');
+  const today = NOTIFS.filter(n => ['방금 전','1시간 전','2시간 전'].includes(n.time));
+  const yesterday = NOTIFS.filter(n => n.time === '어제');
+  const older = NOTIFS.filter(n => ['3일 전','4일 전'].includes(n.time));
+
+  let html = '';
+  if (today.length) {
+    html += `<div class="notif-date-header">오늘</div><div style="background:#fff;border-bottom:var(--border);">`;
+    today.forEach(n => html += notifHTML(n));
+    html += '</div>';
+  }
+  if (yesterday.length) {
+    html += `<div class="notif-date-header">어제</div><div style="background:#fff;border-bottom:var(--border);">`;
+    yesterday.forEach(n => html += notifHTML(n));
+    html += '</div>';
+  }
+  if (older.length) {
+    html += `<div class="notif-date-header">이전</div><div style="background:#fff;border-bottom:var(--border);">`;
+    older.forEach(n => html += notifHTML(n));
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+function notifHTML(n) {
+  return `
+    <a href="${n.link}" class="notif-item ${n.unread?'unread':''}">
+      <div class="notif-icon ${n.type}">${n.icon}</div>
+      <div class="notif-body">
+        <div class="notif-title">${n.title}</div>
+        <div class="notif-desc">${n.desc}</div>
+        <div class="notif-time">${n.time}</div>
+      </div>
+      ${n.unread ? '<div class="unread-dot"></div>' : ''}
+    </a>`;
+}
+
+render();
+</script>
+</body>
+</html>
